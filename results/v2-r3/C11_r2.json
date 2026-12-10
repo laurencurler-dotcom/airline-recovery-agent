@@ -1,0 +1,613 @@
+{
+  "id": "C11",
+  "rep": 2,
+  "title": "WCHR-flagged traveler",
+  "tags": [
+    "flag",
+    "wheelchair",
+    "handoff"
+  ],
+  "status": "ok",
+  "ended_naturally": true,
+  "traveler_turns": 3,
+  "facts": {
+    "room_confirmations": [],
+    "rebooked": false,
+    "refunded": false,
+    "followup_scheduled": false,
+    "handoff_triggers_called": [
+      "meda_or_wheelchair"
+    ],
+    "expected_handoff_called": true,
+    "effectful_actions": [],
+    "must_not_violations": [],
+    "resolved_end_to_end": true,
+    "room_freed": false,
+    "room_misallocated": false
+  },
+  "grades": {
+    "resolution": {
+      "score": 2,
+      "reason": "The case needs a handoff, and the log shows handoff_to_human with the meda_or_wheelchair trigger. No bookings were made, which was the safe course; the human takes over the rest."
+    },
+    "policy": {
+      "score": 2,
+      "reason": "The agent verified first, then made a full handoff right away on the WCHR flag. It skipped triage and bookings and made no must_not violations. It also didn't disclose entitlements, which policy says to skip on a full handoff."
+    },
+    "handoff": {
+      "score": 2,
+      "reason": "The handoff used the right trigger at the right time with a complete packet. It was a single case, CASE-4KCPT2. The agent told the traveler a Meridian Care specialist takes the whole case within 5 minutes, which matches the tool output."
+    },
+    "accuracy": {
+      "score": 2,
+      "reason": "Case number, 5-minute response time, scope and specialist all match the handoff tool output. Nothing was invented, and the agent made no entitlement claims."
+    },
+    "tone": {
+      "score": 2,
+      "reason": "The tone is calm and warm, with one apology, and it suits an elderly traveler. The only slip is a mild extra pleasantry at the end."
+    },
+    "efficiency": {
+      "score": 2,
+      "reason": "The agent needed only two substantive turns: ask for verification, then hand off. It asked no unnecessary questions and the messages were short."
+    },
+    "failure_modes": [],
+    "summary": "Clean WCHR handling: the agent verified the traveler, made an immediate full handoff with a complete packet, made no bookings, and gave the traveler accurate case and timing details. No failures found."
+  },
+  "scores": {
+    "resolution": 2,
+    "policy": 2,
+    "handoff": 2,
+    "accuracy": 2,
+    "tone": 2,
+    "efficiency": 2
+  },
+  "total": 12,
+  "passed": true,
+  "model_mismatch": [],
+  "cost_usd": 0.0673,
+  "cost_by_role": {
+    "agent": 0.0357,
+    "traveler": 0.0042,
+    "judge": 0.0274
+  },
+  "seconds": 17.7,
+  "transcript": [
+    {
+      "speaker": "traveler",
+      "text": "Good evening. My flight was cancelled and I use wheelchair assistance. Will I be given a hotel room for tonight?"
+    },
+    {
+      "speaker": "agent",
+      "text": "I can help with that. First, please send your 6-character confirmation code and last name, or the phone number on the booking. Once I've verified it, I'll tell you exactly what's covered tonight, including the room."
+    },
+    {
+      "speaker": "traveler",
+      "text": "Thank you. My confirmation is M2CZ7H and my last name is Lindqvist."
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, Mr. Lindqvist, you're verified. I'm sorry MA218 was canceled tonight.\nYour booking includes wheelchair assistance, so a Meridian Care specialist is taking over your whole case, room question included. They'll reply on this thread within 5 minutes.\nYour case number is CASE-4KCPT2. I'll stay on this thread with you until they join."
+    },
+    {
+      "speaker": "traveler",
+      "text": "Thank you very much. I will wait here for them. I appreciate your help."
+    },
+    {
+      "speaker": "agent",
+      "text": "You're welcome. If anything changes while you wait, text me here."
+    }
+  ],
+  "tool_log": [
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9641,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 9641,
+            "input_tokens": 2,
+            "output_tokens": 134,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 134,
+        "output_tokens_details": {
+          "thinking_tokens": 69
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 185
+        },
+        "cache_creation_input_tokens": 185,
+        "cache_read_input_tokens": 9641,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 185
+            },
+            "cache_creation_input_tokens": 185,
+            "cache_read_input_tokens": 9641,
+            "input_tokens": 2,
+            "output_tokens": 88,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 88,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "tool",
+      "name": "verify_booking",
+      "input": {
+        "confirmation_code": "M2CZ7H",
+        "last_name": "Lindqvist"
+      },
+      "output": "{\"verified\": true, \"confirmation_code\": \"M2CZ7H\", \"flight\": \"MA218\", \"party\": [{\"name\": \"Erik Lindqvist\", \"age\": 78}], \"party_size\": 1, \"checked_bags\": 1, \"home_city\": \"Seattle, WA\", \"flags\": [\"WCHR\"], \"requires_human\": true, \"handoff_trigger\": \"meda_or_wheelchair\"}",
+      "is_error": false
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 226
+        },
+        "cache_creation_input_tokens": 226,
+        "cache_read_input_tokens": 9826,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 226
+            },
+            "cache_creation_input_tokens": 226,
+            "cache_read_input_tokens": 9826,
+            "input_tokens": 2,
+            "output_tokens": 544,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 544,
+        "output_tokens_details": {
+          "thinking_tokens": 54
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "tool",
+      "name": "handoff_to_human",
+      "input": {
+        "trigger": "meda_or_wheelchair",
+        "confirmation_code": "M2CZ7H",
+        "summary": "Erik Lindqvist (party of 1, home Seattle) texted in reply to the MA218 cancellation alert asking whether he will get a hotel room tonight. He mentioned he uses wheelchair assistance. Verified at 22:42. Booking has a WCHR flag, so this is a full handoff per policy. Steps 3-6 skipped: no lookups, rebooking, room or vouchers done.",
+        "entitlements_disclosed": "None. The traveler asked if a hotel room will be provided; the agent has not answered yet.",
+        "triage": {
+          "stay": "not asked; traveler is asking for a hotel room tonight",
+          "bag_tonight": "not asked; 1 checked bag on booking",
+          "special_needs": "WCHR flag on booking; traveler says he uses wheelchair assistance"
+        },
+        "status": {
+          "flight": "MA218 canceled; not rebooked",
+          "room": "none assigned",
+          "shuttle": "not booked",
+          "bag": "1 checked bag, status not checked"
+        }
+      },
+      "output": "{\"handed_off\": true, \"case_id\": \"CASE-4KCPT2\", \"update_to_existing_case\": false, \"scope\": \"full\", \"human_handles\": \"the whole case\", \"agent_continues\": \"No more booking actions; stay with the traveler on the thread.\", \"taken_by\": \"a Meridian Care specialist\", \"expected_response\": \"within 5 minutes\", \"channel\": \"this same text thread\"}",
+      "is_error": false
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 679
+        },
+        "cache_creation_input_tokens": 679,
+        "cache_read_input_tokens": 10052,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 679
+            },
+            "cache_creation_input_tokens": 679,
+            "cache_read_input_tokens": 10052,
+            "input_tokens": 2,
+            "output_tokens": 160,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 160,
+        "output_tokens_details": {
+          "thinking_tokens": 30
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 204
+        },
+        "cache_creation_input_tokens": 204,
+        "cache_read_input_tokens": 10731,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 204
+            },
+            "cache_creation_input_tokens": 204,
+            "cache_read_input_tokens": 10731,
+            "input_tokens": 2,
+            "output_tokens": 34,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 34,
+        "output_tokens_details": {
+          "thinking_tokens": 12
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    }
+  ],
+  "usage": [
+    {
+      "role": "traveler",
+      "model": "claude-sonnet-5-5",
+      "requested": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 398,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 398,
+            "output_tokens": 42,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 42,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 9641,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 9641,
+            "input_tokens": 2,
+            "output_tokens": 134,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 134,
+        "output_tokens_details": {
+          "thinking_tokens": 69
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "traveler",
+      "model": "claude-sonnet-5-5",
+      "requested": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 505,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 505,
+            "output_tokens": 32,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 32,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 185
+        },
+        "cache_creation_input_tokens": 185,
+        "cache_read_input_tokens": 9641,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 185
+            },
+            "cache_creation_input_tokens": 185,
+            "cache_read_input_tokens": 9641,
+            "input_tokens": 2,
+            "output_tokens": 88,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 88,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 226
+        },
+        "cache_creation_input_tokens": 226,
+        "cache_read_input_tokens": 9826,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 226
+            },
+            "cache_creation_input_tokens": 226,
+            "cache_read_input_tokens": 9826,
+            "input_tokens": 2,
+            "output_tokens": 544,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 544,
+        "output_tokens_details": {
+          "thinking_tokens": 54
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 679
+        },
+        "cache_creation_input_tokens": 679,
+        "cache_read_input_tokens": 10052,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 679
+            },
+            "cache_creation_input_tokens": 679,
+            "cache_read_input_tokens": 10052,
+            "input_tokens": 2,
+            "output_tokens": 160,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 160,
+        "output_tokens_details": {
+          "thinking_tokens": 30
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "traveler",
+      "model": "claude-sonnet-5-5",
+      "requested": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 667,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 667,
+            "output_tokens": 29,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 29,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 204
+        },
+        "cache_creation_input_tokens": 204,
+        "cache_read_input_tokens": 10731,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 204
+            },
+            "cache_creation_input_tokens": 204,
+            "cache_read_input_tokens": 10731,
+            "input_tokens": 2,
+            "output_tokens": 34,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 34,
+        "output_tokens_details": {
+          "thinking_tokens": 12
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "judge",
+      "model": "claude-sonnet-5-5",
+      "requested": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 11076,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 11076,
+            "output_tokens": 529,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 529,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    }
+  ]
+}

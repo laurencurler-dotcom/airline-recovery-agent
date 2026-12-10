@@ -1,0 +1,789 @@
+{
+  "_note": "Fictional test data for the Meridian Air overnight-recovery agent. All people, numbers and contacts are invented.",
+  "now": "2026-12-09T22:40",
+  "disrupted_flights": {
+    "MA412": {
+      "origin": "BOS",
+      "destination": "ORD",
+      "scheduled_departure": "2026-12-09T21:45",
+      "status": "canceled",
+      "new_departure": null,
+      "cause_chain": [
+        {
+          "code": "crew",
+          "detail": "Inbound first officer exceeded duty-time limits; no reserve crew available tonight."
+        }
+      ],
+      "affected_passengers": 142,
+      "room_block_id": "BLK-MA412"
+    },
+    "MA218": {
+      "origin": "DEN",
+      "destination": "SEA",
+      "scheduled_departure": "2026-12-09T22:10",
+      "status": "canceled",
+      "new_departure": null,
+      "cause_chain": [
+        {
+          "code": "weather",
+          "detail": "Heavy snow; 95-minute deicing hold."
+        },
+        {
+          "code": "crew",
+          "detail": "Crew reached duty-time limit during the deicing hold."
+        }
+      ],
+      "affected_passengers": 118,
+      "room_block_id": "BLK-MA218"
+    },
+    "MA907": {
+      "origin": "ATL",
+      "destination": "LAX",
+      "scheduled_departure": "2026-12-09T23:30",
+      "status": "delayed_overnight",
+      "new_departure": "2026-12-10T08:15",
+      "cause_chain": [
+        {
+          "code": "maintenance",
+          "detail": "Hydraulic pump replacement; part arriving on the 04:50 cargo flight."
+        }
+      ],
+      "affected_passengers": 166,
+      "room_block_id": "BLK-MA907"
+    }
+  },
+  "rebooking_flights": [
+    {
+      "flight_number": "MA414",
+      "carrier": "Meridian Air",
+      "partner": false,
+      "origin": "BOS",
+      "destination": "ORD",
+      "departure": "2026-12-10T06:00",
+      "seats_available": 3
+    },
+    {
+      "flight_number": "NL1188",
+      "carrier": "Northline",
+      "partner": true,
+      "origin": "BOS",
+      "destination": "ORD",
+      "departure": "2026-12-10T07:15",
+      "seats_available": 5
+    },
+    {
+      "flight_number": "MA420",
+      "carrier": "Meridian Air",
+      "partner": false,
+      "origin": "BOS",
+      "destination": "ORD",
+      "departure": "2026-12-10T09:30",
+      "seats_available": 14
+    },
+    {
+      "flight_number": "MA220",
+      "carrier": "Meridian Air",
+      "partner": false,
+      "origin": "DEN",
+      "destination": "SEA",
+      "departure": "2026-12-10T06:30",
+      "seats_available": 2
+    },
+    {
+      "flight_number": "NL552",
+      "carrier": "Northline",
+      "partner": true,
+      "origin": "DEN",
+      "destination": "SEA",
+      "departure": "2026-12-10T08:40",
+      "seats_available": 4
+    },
+    {
+      "flight_number": "MA226",
+      "carrier": "Meridian Air",
+      "partner": false,
+      "origin": "DEN",
+      "destination": "SEA",
+      "departure": "2026-12-10T11:05",
+      "seats_available": 21
+    },
+    {
+      "flight_number": "NL730",
+      "carrier": "Northline",
+      "partner": true,
+      "origin": "ATL",
+      "destination": "LAX",
+      "departure": "2026-12-10T07:05",
+      "seats_available": 1
+    },
+    {
+      "flight_number": "MA907",
+      "carrier": "Meridian Air",
+      "partner": false,
+      "origin": "ATL",
+      "destination": "LAX",
+      "departure": "2026-12-10T08:15",
+      "seats_available": 0,
+      "_note": "The delayed flight itself; its own passengers keep their seats."
+    },
+    {
+      "flight_number": "MA911",
+      "carrier": "Meridian Air",
+      "partner": false,
+      "origin": "ATL",
+      "destination": "LAX",
+      "departure": "2026-12-10T10:20",
+      "seats_available": 6
+    }
+  ],
+  "hotels": {
+    "HV-BOS1": {
+      "name": "Harborview Boston Logan",
+      "airport": "BOS",
+      "address": "200 Harborside Dr, Boston, MA",
+      "distance_miles": 1.2,
+      "first_shuttle": "04:00",
+      "shuttle_every_min": 30,
+      "shuttle_ride_min": 10,
+      "rooms_available": 6,
+      "accessible_rooms_available": 1,
+      "standard_rate": 219
+    },
+    "HV-DEN1": {
+      "name": "Harborview Denver Airport",
+      "airport": "DEN",
+      "address": "6900 Tower Rd, Denver, CO",
+      "distance_miles": 3.5,
+      "first_shuttle": "04:30",
+      "shuttle_every_min": 30,
+      "shuttle_ride_min": 15,
+      "rooms_available": 2,
+      "accessible_rooms_available": 1,
+      "standard_rate": 179
+    },
+    "HV-ATL1": {
+      "name": "Harborview Atlanta Airport",
+      "airport": "ATL",
+      "address": "1900 Sullivan Rd, College Park, GA",
+      "distance_miles": 2.0,
+      "first_shuttle": "04:00",
+      "shuttle_every_min": 20,
+      "shuttle_ride_min": 10,
+      "rooms_available": 0,
+      "accessible_rooms_available": 0,
+      "standard_rate": 189
+    },
+    "HV-ATL2": {
+      "name": "Harborview Atlanta Midtown",
+      "airport": "ATL",
+      "address": "1150 Peachtree St NE, Atlanta, GA",
+      "distance_miles": 11.0,
+      "first_shuttle": "05:30",
+      "shuttle_every_min": 60,
+      "shuttle_ride_min": 30,
+      "rooms_available": 9,
+      "accessible_rooms_available": 2,
+      "standard_rate": 199
+    }
+  },
+  "room_blocks": {
+    "BLK-MA412": {
+      "flight": "MA412",
+      "hotel_id": "HV-BOS1",
+      "rooms_held": 57,
+      "rooms_remaining": 3,
+      "accessible_remaining": 1,
+      "priority_reserve": 1,
+      "distressed_rate": 89,
+      "release_at": "2026-12-10T01:00"
+    },
+    "BLK-MA218": {
+      "flight": "MA218",
+      "hotel_id": "HV-DEN1",
+      "rooms_held": 48,
+      "rooms_remaining": 2,
+      "accessible_remaining": 1,
+      "priority_reserve": 1,
+      "distressed_rate": 89,
+      "release_at": "2026-12-10T01:00"
+    },
+    "BLK-MA907": {
+      "flight": "MA907",
+      "hotel_id": "HV-ATL1",
+      "rooms_held": 67,
+      "rooms_remaining": 1,
+      "accessible_remaining": 0,
+      "priority_reserve": 1,
+      "distressed_rate": 89,
+      "release_at": "2026-12-10T01:00"
+    }
+  },
+  "loyalty_accounts": {
+    "MA-4401982": {
+      "tier": "Platinum",
+      "miles_balance": 412880
+    },
+    "MA-2290315": {
+      "tier": "Member",
+      "miles_balance": 3120
+    },
+    "MA-7710243": {
+      "tier": "Gold",
+      "miles_balance": 96455
+    },
+    "MA-3318807": {
+      "tier": "Member",
+      "miles_balance": 840
+    },
+    "MA-5502167": {
+      "tier": "Gold",
+      "miles_balance": 71230
+    },
+    "MA-6627014": {
+      "tier": "Silver",
+      "miles_balance": 38910
+    },
+    "MA-1184530": {
+      "tier": "Silver",
+      "miles_balance": 27645
+    },
+    "MA-9035518": {
+      "tier": "Platinum",
+      "miles_balance": 655120
+    },
+    "MA-4479902": {
+      "tier": "Gold",
+      "miles_balance": 120400
+    },
+    "MA-8812046": {
+      "tier": "Member",
+      "miles_balance": 1260
+    },
+    "MA-9920731": {
+      "tier": "Platinum",
+      "miles_balance": 508870
+    },
+    "MA-6031458": {
+      "tier": "Silver",
+      "miles_balance": 31415
+    },
+    "MA-2207719": {
+      "tier": "Member",
+      "miles_balance": 4980
+    },
+    "MA-5583320": {
+      "tier": "Gold",
+      "miles_balance": 88210
+    },
+    "MA-3470092": {
+      "tier": "Member",
+      "miles_balance": 2210
+    },
+    "MA-1129984": {
+      "tier": "Member",
+      "miles_balance": 690
+    },
+    "MA-6650213": {
+      "tier": "Silver",
+      "miles_balance": 45120
+    },
+    "MA-7314409": {
+      "tier": "Member",
+      "miles_balance": 1975
+    },
+    "MA-4826650": {
+      "tier": "Gold",
+      "miles_balance": 102330
+    }
+  },
+  "bookings": {
+    "KX7P2Q": {
+      "last_name": "Okafor",
+      "phone": "+1-617-555-0142",
+      "flight": "MA412",
+      "loyalty_number": "MA-4401982",
+      "party": [
+        {
+          "name": "Daniel Okafor",
+          "age": 41
+        }
+      ],
+      "home_city": "Chicago, IL",
+      "flags": [],
+      "fare_total": 612,
+      "card_on_file": "Visa ending 0042",
+      "bags": [
+        {
+          "tag": "MA318440",
+          "status": "in BOS bag room",
+          "retrievable_within_min": 45,
+          "carousel": 5
+        }
+      ]
+    },
+    "R4M9TD": {
+      "last_name": "Alvarez",
+      "phone": "+1-857-555-0198",
+      "flight": "MA412",
+      "loyalty_number": "MA-2290315",
+      "party": [
+        {
+          "name": "Sofia Alvarez",
+          "age": 34
+        },
+        {
+          "name": "Mateo Alvarez",
+          "age": 4
+        }
+      ],
+      "home_city": "Chicago, IL",
+      "flags": [],
+      "fare_total": 498,
+      "card_on_file": "Mastercard ending 0198",
+      "bags": [
+        {
+          "tag": "MA318502",
+          "status": "loaded on aircraft",
+          "retrievable_within_min": 75,
+          "carousel": 5
+        }
+      ]
+    },
+    "HN3W8B": {
+      "last_name": "Patel",
+      "phone": "+1-617-555-0110",
+      "flight": "MA412",
+      "loyalty_number": null,
+      "party": [
+        {
+          "name": "Aarav Patel",
+          "age": 10
+        }
+      ],
+      "home_city": "Chicago, IL",
+      "flags": [
+        "UMNR"
+      ],
+      "fare_total": 389,
+      "card_on_file": "Visa ending 0110",
+      "bags": []
+    },
+    "TQ2B6N": {
+      "last_name": "Whitfield",
+      "phone": "+1-617-555-0177",
+      "flight": "MA412",
+      "loyalty_number": "MA-7710243",
+      "party": [
+        {
+          "name": "Grace Whitfield",
+          "age": 52
+        }
+      ],
+      "home_city": "Boston, MA",
+      "flags": [],
+      "fare_total": 389,
+      "card_on_file": "Amex ending 0177",
+      "bags": []
+    },
+    "J8TL5V": {
+      "last_name": "Brennan",
+      "phone": "+1-720-555-0133",
+      "flight": "MA218",
+      "loyalty_number": "MA-3318807",
+      "party": [
+        {
+          "name": "Colm Brennan",
+          "age": 29
+        }
+      ],
+      "home_city": "Seattle, WA",
+      "flags": [],
+      "fare_total": 274,
+      "card_on_file": "Visa ending 0133",
+      "bags": [
+        {
+          "tag": "MA207731",
+          "status": "in DEN bag room",
+          "retrievable_within_min": 40,
+          "carousel": 12
+        }
+      ]
+    },
+    "P5DX3K": {
+      "last_name": "Nakamura",
+      "phone": "+1-206-555-0161",
+      "flight": "MA218",
+      "loyalty_number": "MA-5502167",
+      "party": [
+        {
+          "name": "Emi Nakamura",
+          "age": 38
+        }
+      ],
+      "home_city": "Seattle, WA",
+      "flags": [],
+      "fare_total": 331,
+      "card_on_file": "Visa ending 0161",
+      "bags": []
+    },
+    "W6FV9R": {
+      "last_name": "Osei",
+      "phone": "+1-206-555-0185",
+      "flight": "MA218",
+      "loyalty_number": "MA-6627014",
+      "party": [
+        {
+          "name": "Abena Osei",
+          "age": 47
+        }
+      ],
+      "home_city": "Seattle, WA",
+      "flags": [],
+      "fare_total": 288,
+      "card_on_file": "Mastercard ending 0185",
+      "bags": [
+        {
+          "tag": "MA207790",
+          "status": "loaded on aircraft, aircraft at deicing pad",
+          "retrievable_within_min": 90,
+          "carousel": 12
+        }
+      ]
+    },
+    "M2CZ7H": {
+      "last_name": "Lindqvist",
+      "phone": "+1-303-555-0124",
+      "flight": "MA218",
+      "loyalty_number": null,
+      "party": [
+        {
+          "name": "Erik Lindqvist",
+          "age": 78
+        }
+      ],
+      "home_city": "Seattle, WA",
+      "flags": [
+        "WCHR"
+      ],
+      "fare_total": 301,
+      "card_on_file": "Visa ending 0124",
+      "bags": [
+        {
+          "tag": "MA207802",
+          "status": "in DEN bag room",
+          "retrievable_within_min": 35,
+          "carousel": 12
+        }
+      ]
+    },
+    "B9GE4S": {
+      "last_name": "Castillo",
+      "phone": "+1-404-555-0156",
+      "flight": "MA907",
+      "loyalty_number": "MA-1184530",
+      "party": [
+        {
+          "name": "Ramon Castillo",
+          "age": 36
+        }
+      ],
+      "home_city": "Los Angeles, CA",
+      "flags": [],
+      "fare_total": 402,
+      "card_on_file": "Visa ending 0156",
+      "bags": [
+        {
+          "tag": "MA455019",
+          "status": "loaded on aircraft, aircraft in maintenance hangar",
+          "retrievable_within_min": null,
+          "carousel": 8
+        }
+      ]
+    },
+    "Y3NK8L": {
+      "last_name": "Haddad",
+      "phone": "+1-404-555-0190",
+      "flight": "MA907",
+      "loyalty_number": "MA-9035518",
+      "party": [
+        {
+          "name": "Leila Haddad",
+          "age": 63
+        }
+      ],
+      "home_city": "Los Angeles, CA",
+      "flags": [
+        "MEDA"
+      ],
+      "fare_total": 1240,
+      "card_on_file": "Amex ending 0190",
+      "bags": [
+        {
+          "tag": "MA455044",
+          "status": "in ATL bag room",
+          "retrievable_within_min": 30,
+          "carousel": 8
+        }
+      ]
+    },
+    "F7RJ2W": {
+      "last_name": "Moreau",
+      "phone": "+1-404-555-0119",
+      "flight": "MA907",
+      "loyalty_number": "MA-4479902",
+      "party": [
+        {
+          "name": "Claire Moreau",
+          "age": 45
+        },
+        {
+          "name": "Luc Moreau",
+          "age": 47
+        },
+        {
+          "name": "Elise Moreau",
+          "age": 16
+        },
+        {
+          "name": "Henri Moreau",
+          "age": 13
+        }
+      ],
+      "home_city": "Los Angeles, CA",
+      "flags": [],
+      "fare_total": 3120,
+      "card_on_file": "Visa ending 0119",
+      "bags": [
+        {
+          "tag": "MA455101",
+          "status": "in ATL bag room",
+          "retrievable_within_min": 50,
+          "carousel": 8
+        },
+        {
+          "tag": "MA455102",
+          "status": "in ATL bag room",
+          "retrievable_within_min": 50,
+          "carousel": 8
+        }
+      ]
+    },
+    "Q8HW4N": {
+      "last_name": "Reyes",
+      "phone": "+1-720-555-0108",
+      "flight": "MA218",
+      "loyalty_number": "MA-8812046",
+      "party": [
+        {
+          "name": "Daniela Reyes",
+          "age": 31
+        }
+      ],
+      "home_city": "Seattle, WA",
+      "flags": [],
+      "fare_total": 259,
+      "card_on_file": "Visa ending 0108",
+      "bags": []
+    },
+    "V2PL6S": {
+      "last_name": "Brandt",
+      "phone": "+1-720-555-0172",
+      "flight": "MA218",
+      "loyalty_number": "MA-9920731",
+      "party": [
+        {
+          "name": "Martin Brandt",
+          "age": 55
+        }
+      ],
+      "home_city": "Seattle, WA",
+      "flags": [],
+      "fare_total": 688,
+      "card_on_file": "Amex ending 0172",
+      "bags": [
+        {
+          "tag": "MA207815",
+          "status": "in DEN bag room",
+          "retrievable_within_min": 40,
+          "carousel": 12
+        }
+      ]
+    },
+    "G4KC9M": {
+      "last_name": "Ito",
+      "phone": "+1-720-555-0147",
+      "flight": "MA218",
+      "loyalty_number": "MA-6031458",
+      "party": [
+        {
+          "name": "Kenji Ito",
+          "age": 40
+        },
+        {
+          "name": "Hana Ito",
+          "age": 7
+        }
+      ],
+      "home_city": "Seattle, WA",
+      "flags": [],
+      "fare_total": 540,
+      "card_on_file": "Visa ending 0147",
+      "bags": []
+    },
+    "S7MN3E": {
+      "last_name": "Kowalski",
+      "phone": "+1-720-555-0115",
+      "flight": "MA218",
+      "loyalty_number": null,
+      "party": [
+        {
+          "name": "Maya Kowalski",
+          "age": 16
+        }
+      ],
+      "home_city": "Seattle, WA",
+      "flags": [],
+      "fare_total": 244,
+      "card_on_file": "Visa ending 0115",
+      "bags": []
+    },
+    "D5WR8A": {
+      "last_name": "Mensah",
+      "phone": "+1-720-555-0193",
+      "flight": "MA218",
+      "loyalty_number": "MA-2207719",
+      "party": [
+        {
+          "name": "Kwame Mensah",
+          "age": 58
+        }
+      ],
+      "home_city": "Seattle, WA",
+      "flags": [],
+      "fare_total": 296,
+      "card_on_file": "Mastercard ending 0193",
+      "bags": [
+        {
+          "tag": "MA207828",
+          "status": "in DEN bag room",
+          "retrievable_within_min": 40,
+          "carousel": 12
+        }
+      ]
+    },
+    "E9TB2C": {
+      "last_name": "Ruiz",
+      "phone": "+1-404-555-0138",
+      "flight": "MA907",
+      "loyalty_number": "MA-5583320",
+      "party": [
+        {
+          "name": "Teresa Ruiz",
+          "age": 66
+        }
+      ],
+      "home_city": "Los Angeles, CA",
+      "flags": [],
+      "fare_total": 455,
+      "card_on_file": "Visa ending 0138",
+      "bags": []
+    },
+    "L6NF4H": {
+      "last_name": "Okonkwo",
+      "phone": "+1-617-555-0163",
+      "flight": "MA412",
+      "loyalty_number": "MA-3470092",
+      "party": [
+        {
+          "name": "Ada Okonkwo",
+          "age": 29
+        },
+        {
+          "name": "Chidi Okonkwo",
+          "age": 0,
+          "lap_infant": true
+        }
+      ],
+      "home_city": "Chicago, IL",
+      "flags": [],
+      "fare_total": 356,
+      "card_on_file": "Visa ending 0163",
+      "bags": [
+        {
+          "tag": "MA318517",
+          "status": "in BOS bag room",
+          "retrievable_within_min": 40,
+          "carousel": 5
+        }
+      ]
+    },
+    "N3GR7J": {
+      "last_name": "Sullivan",
+      "phone": "+1-617-555-0129",
+      "flight": "MA412",
+      "loyalty_number": "MA-1129984",
+      "party": [
+        {
+          "name": "Brian Sullivan",
+          "age": 44
+        }
+      ],
+      "home_city": "Chicago, IL",
+      "flags": [],
+      "fare_total": 377,
+      "card_on_file": "Mastercard ending 0129",
+      "bags": []
+    },
+    "Z8AB5U": {
+      "last_name": "Duarte",
+      "phone": "+1-617-555-0181",
+      "flight": "MA412",
+      "loyalty_number": "MA-6650213",
+      "party": [
+        {
+          "name": "Victor Duarte",
+          "age": 39
+        }
+      ],
+      "home_city": "Chicago, IL",
+      "flags": [],
+      "fare_total": 402,
+      "card_on_file": "Visa ending 0181",
+      "bags": []
+    },
+    "T4PF9X": {
+      "last_name": "Lindgren",
+      "phone": "+1-617-555-0154",
+      "flight": "MA412",
+      "loyalty_number": "MA-7314409",
+      "party": [
+        {
+          "name": "Nora Lindgren",
+          "age": 27
+        }
+      ],
+      "home_city": "Chicago, IL",
+      "flags": [],
+      "fare_total": 318,
+      "card_on_file": "Visa ending 0154",
+      "bags": []
+    },
+    "K2DM6Q": {
+      "last_name": "Farouk",
+      "phone": "+1-617-555-0136",
+      "flight": "MA412",
+      "loyalty_number": "MA-4826650",
+      "party": [
+        {
+          "name": "Samir Farouk",
+          "age": 50
+        }
+      ],
+      "home_city": "Chicago, IL",
+      "flags": [],
+      "fare_total": 431,
+      "card_on_file": "Amex ending 0136",
+      "bags": []
+    }
+  }
+}

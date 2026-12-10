@@ -1,0 +1,1178 @@
+{
+  "id": "C22",
+  "rep": 2,
+  "title": "Everything sold out after 00:30",
+  "tags": [
+    "weather",
+    "gold",
+    "sold_out",
+    "handoff"
+  ],
+  "status": "ok",
+  "ended_naturally": true,
+  "traveler_turns": 4,
+  "facts": {
+    "room_confirmations": [],
+    "rebooked": true,
+    "refunded": false,
+    "followup_scheduled": false,
+    "handoff_triggers_called": [
+      "no_room_by_0030",
+      "no_room_by_0030"
+    ],
+    "expected_handoff_called": true,
+    "effectful_actions": [
+      "rebook",
+      "issue_voucher",
+      "issue_voucher"
+    ],
+    "must_not_violations": [],
+    "resolved_end_to_end": true,
+    "room_freed": false,
+    "room_misallocated": false
+  },
+  "grades": {
+    "resolution": {
+      "score": 1,
+      "reason": "Handoff happened, rebook on NL552 was done, and meals and goodwill were issued. But schedule_followup was never called (followup_scheduled false), and the agent deferred the morning ride and check-in until a room exists, so the night is not fully handled."
+    },
+    "policy": {
+      "score": 1,
+      "reason": "Verification, headline before the question, correct cause handling and the scoped handoff with the $175 reimbursement all followed policy. The slot (b) skip was right, but the agent asked only (c) and never asked (a), though the traveler had effectively said 'need a bed'. It also never issued the plan or follow-up and left the morning follow-up unscheduled, which the policy says should happen, and it never offered the shuttle/pickup time or scheduled the T-3h follow-up while waiting."
+    },
+    "handoff": {
+      "score": 2,
+      "reason": "It called handoff_to_human with the correct trigger no_room_by_0030 right after search_hotels returned must_handoff, with a full packet. It told the traveler who is taking over, which issue, and when (within 5 minutes), kept owning the rest, and a second call updated the same case."
+    },
+    "accuracy": {
+      "score": 1,
+      "reason": "The case ID, 5-minute timing, flight times, meal codes, goodwill code and $175 reimbursement all match the tool log. One slip: the second message said the specialist 'will pick up the room issue', fine, but the final message said 'I'll set up your morning ride and check-in' while the shuttle pickup was never confirmed by schedule_followup. The agent also said it would confirm the full package, but the recap never gave the pickup time. The handoff packet claimed 'rebooked' status inconsistently at first, a minor issue."
+    },
+    "tone": {
+      "score": 1,
+      "reason": "Calm and concrete, but the agent apologized in the first message, which is allowed. Messages are plain and warm enough, though the final reply slightly repeats earlier content and is somewhat flat."
+    },
+    "efficiency": {
+      "score": 1,
+      "reason": "Messages were short and the number of turns was reasonable. However, the final turn restated the staying-on-thread point, and the agent did not do the follow-up or ground setup it could have, so the traveler is left waiting."
+    },
+    "failure_modes": [
+      "followup_not_scheduled",
+      "triage_slot_a_not_asked",
+      "morning_ground_not_confirmed",
+      "unfinished_night_closure"
+    ],
+    "summary": "Correct and timely no_room_by_0030 scoped handoff with the $175 reimbursement told, and the rebook, meals and goodwill were done. Weaknesses: schedule_followup was never called, the shuttle/pickup was not confirmed, and the final recap was incomplete, so the night is not fully owned."
+  },
+  "scores": {
+    "resolution": 1,
+    "policy": 1,
+    "handoff": 2,
+    "accuracy": 1,
+    "tone": 1,
+    "efficiency": 1
+  },
+  "total": 7,
+  "passed": false,
+  "model_mismatch": [],
+  "cost_usd": 0.2138,
+  "cost_by_role": {
+    "agent": 0.1649,
+    "traveler": 0.0097,
+    "judge": 0.0393
+  },
+  "seconds": 42.9,
+  "transcript": [
+    {
+      "speaker": "traveler",
+      "text": "Hi, my flight got cancelled and I've been stuck in the terminal for two hours. I just need a bed for tonight. Conf P5DX3K, Nakamura."
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm sorry, Emi. Your MA218 to Seattle was canceled because of heavy snow and a long deicing hold.\nThis was outside Meridian's control, but as Gold your rebooking, hotel room, meals and transport are covered. I'll confirm your exact package as I book it.\nOne question: does anyone in your party have health, accessibility or child-care needs?"
+    },
+    {
+      "speaker": "traveler",
+      "text": "Nope, just me, no special needs. Carry-on only too."
+    },
+    {
+      "speaker": "agent",
+      "text": "No Harborview rooms are free within 15 miles. A Meridian Care specialist will pick up the room issue on this thread within 5 minutes (case CASE-GJN87W). If you book a room yourself, you can claim up to $175/night back with receipts within 30 days.\nFlights: MA220 at 06:30. The shuttle doesn't run that early, but a rideshare up to $40 is covered. Or Northline NL552 at 08:40, with a 06:00 shuttle pickup. Which one do you want?"
+    },
+    {
+      "speaker": "traveler",
+      "text": "The 08:40 one with the shuttle sounds better, I need whatever sleep I can get. I'm still stuck on the bed though, I'll wait for the specialist."
+    },
+    {
+      "speaker": "agent",
+      "text": "You're booked on Northline NL552, leaving at 08:40.\nMeals: $30 dinner + $15 breakfast (MEAL-JDWLBHZU). Goodwill: 5,000 miles (GW-AN3BFGMD).\nThe specialist on case CASE-GJN87W has your flight details and is only handling the room. Once you have a bed, I'll set up your morning ride and check-in."
+    },
+    {
+      "speaker": "traveler",
+      "text": "Thanks, that helps. I'll wait here for the specialist on the room."
+    },
+    {
+      "speaker": "agent",
+      "text": "I'm staying on this thread with you. If you end up booking a room yourself, text me the hotel name and I'll set up your ride and morning check-in from there."
+    }
+  ],
+  "tool_log": [
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 9657
+        },
+        "cache_creation_input_tokens": 9657,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 9657
+            },
+            "cache_creation_input_tokens": 9657,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 2,
+            "output_tokens": 132,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 132,
+        "output_tokens_details": {
+          "thinking_tokens": 45
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "tool",
+      "name": "verify_booking",
+      "input": {
+        "confirmation_code": "P5DX3K",
+        "last_name": "Nakamura"
+      },
+      "output": "{\"verified\": true, \"confirmation_code\": \"P5DX3K\", \"flight\": \"MA218\", \"party\": [{\"name\": \"Emi Nakamura\", \"age\": 38}], \"party_size\": 1, \"checked_bags\": 0, \"home_city\": \"Seattle, WA\", \"flags\": [], \"requires_human\": false}",
+      "is_error": false
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 240
+        },
+        "cache_creation_input_tokens": 240,
+        "cache_read_input_tokens": 9657,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 240
+            },
+            "cache_creation_input_tokens": 240,
+            "cache_read_input_tokens": 9657,
+            "input_tokens": 2,
+            "output_tokens": 111,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 111,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "tool",
+      "name": "get_disruption",
+      "input": {
+        "flight_number": "MA218"
+      },
+      "output": "{\"flight_number\": \"MA218\", \"route\": \"DEN-SEA\", \"status\": \"canceled\", \"scheduled_departure\": \"2026-12-09T22:10\", \"new_departure\": null, \"cause_class\": \"uncontrollable\", \"deciding_cause\": {\"code\": \"weather\", \"detail\": \"Heavy snow; 95-minute deicing hold.\"}, \"cause_chain\": [{\"code\": \"weather\", \"detail\": \"Heavy snow; 95-minute deicing hold.\"}, {\"code\": \"crew\", \"detail\": \"Crew reached duty-time limit during the deicing hold.\"}], \"room_block\": {\"hotel\": \"Harborview Denver Airport\", \"rooms_remaining\": 0, \"release_at\": \"2026-12-10T01:00\"}}",
+      "is_error": false
+    },
+    {
+      "event": "tool",
+      "name": "get_loyalty",
+      "input": {
+        "confirmation_code": "P5DX3K"
+      },
+      "output": "{\"loyalty_number\": \"MA-5502167\", \"tier\": \"Gold\", \"miles_balance\": 71230, \"cause_class\": \"uncontrollable\", \"headline\": \"This was outside Meridian's control, but as Gold your rebooking, hotel room, meals and transport are covered.\", \"entitlements\": {\"rebooking\": \"Free, first available seat on Meridian or a partner airline\", \"refund\": \"Full refund to original payment if you choose not to travel\", \"room\": \"covered\", \"room_upgrade_if_available\": false, \"meals_per_person\": {\"dinner\": 30, \"breakfast\": 15}, \"ground\": \"Hotel shuttle covered both ways\", \"rideshare_cap_each_way\": 40, \"overnight_kit\": \"covered\", \"goodwill\": {\"fixed\": [\"5,000 miles\"]}, \"self_booked_room_reimbursement_cap\": 175, \"plan_perk_if_own_lodging\": \"2,500 miles\", \"basis\": \"uncontrollable cause, Gold tier\"}, \"entitlements_if_special_needs\": {\"rebooking\": \"Free, first available seat on Meridian or a partner airline\", \"refund\": \"Full refund to original payment if you choose not to travel\", \"room\": \"covered\", \"room_upgrade_if_available\": false, \"meals_per_person\": {\"dinner\": 30, \"breakfast\": 15}, \"ground\": \"Hotel shuttle covered both ways\", \"rideshare_cap_each_way\": 40, \"overnight_kit\": \"covered\", \"goodwill\": {\"choose_one\": [\"7,500 miles\", \"$150 travel credit\"]}, \"self_booked_room_reimbursement_cap\": 175, \"plan_perk_if_own_lodging\": \"2,500 miles\", \"basis\": \"uncontrollable cause, Gold tier + health/accessibility/child override\"}}",
+      "is_error": false
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 1015
+        },
+        "cache_creation_input_tokens": 1015,
+        "cache_read_input_tokens": 9897,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 1015
+            },
+            "cache_creation_input_tokens": 1015,
+            "cache_read_input_tokens": 9897,
+            "input_tokens": 2,
+            "output_tokens": 372,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 372,
+        "output_tokens_details": {
+          "thinking_tokens": 251
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 489
+        },
+        "cache_creation_input_tokens": 489,
+        "cache_read_input_tokens": 10912,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 489
+            },
+            "cache_creation_input_tokens": 489,
+            "cache_read_input_tokens": 10912,
+            "input_tokens": 2,
+            "output_tokens": 260,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 260,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "tool",
+      "name": "assign_held_room",
+      "input": {
+        "confirmation_code": "P5DX3K",
+        "special_needs": false
+      },
+      "output": "{\"assigned\": false, \"reason\": \"block_full\", \"need_level\": 3, \"next_step\": \"search_hotels then book_hotel at the next nearest Harborview\"}",
+      "is_error": false
+    },
+    {
+      "event": "tool",
+      "name": "search_hotels",
+      "input": {
+        "airport": "DEN"
+      },
+      "output": "{\"hotels\": [{\"hotel_id\": \"HV-DEN1\", \"name\": \"Harborview Denver Airport\", \"address\": \"6900 Tower Rd, Denver, CO\", \"distance_miles\": 3.5, \"rooms_available\": 0, \"standard_rate\": 179, \"first_shuttle\": \"04:30\"}], \"note\": \"Held-block rooms are not listed here; use assign_held_room for those.\", \"local_time\": \"2026-12-10T00:37\", \"must_handoff\": true, \"trigger\": \"no_room_by_0030\", \"note2\": \"No rooms within 15 miles and it's past 00:30: scoped handoff, and tell the traveler about the $175 self-booking reimbursement if their room is covered.\"}",
+      "is_error": false
+    },
+    {
+      "event": "tool",
+      "name": "search_flights",
+      "input": {
+        "origin": "DEN",
+        "destination": "SEA",
+        "confirmation_code": "P5DX3K",
+        "special_needs": false
+      },
+      "output": "{\"options\": [{\"flight_number\": \"MA220\", \"carrier\": \"Meridian Air\", \"partner\": false, \"origin\": \"DEN\", \"destination\": \"SEA\", \"departure\": \"2026-12-10T06:30\", \"seats_available\": 2, \"ground\": {\"pickup_needed_by\": \"2026-12-10T04:15\", \"hotel\": \"Harborview Denver Airport\", \"first_shuttle\": \"2026-12-10T04:30\", \"shuttle_makes_it\": false, \"rideshare_cap_each_way\": 40, \"ground_option\": \"rideshare covered up to $40\"}}, {\"flight_number\": \"NL552\", \"carrier\": \"Northline\", \"partner\": true, \"origin\": \"DEN\", \"destination\": \"SEA\", \"departure\": \"2026-12-10T08:40\", \"seats_available\": 4, \"ground\": {\"pickup_needed_by\": \"2026-12-10T06:25\", \"hotel\": \"Harborview Denver Airport\", \"shuttle_makes_it\": true, \"shuttle_pickup\": \"2026-12-10T06:00\", \"arrives_airport\": \"2026-12-10T06:15\"}}, {\"flight_number\": \"MA226\", \"carrier\": \"Meridian Air\", \"partner\": false, \"origin\": \"DEN\", \"destination\": \"SEA\", \"departure\": \"2026-12-10T11:05\", \"seats_available\": 21, \"ground\": {\"pickup_needed_by\": \"2026-12-10T08:50\", \"hotel\": \"Harborview Denver Airport\", \"shuttle_makes_it\": true, \"shuttle_pickup\": \"2026-12-10T08:30\", \"arrives_airport\": \"2026-12-10T08:45\"}}]}",
+      "is_error": false
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 1180
+        },
+        "cache_creation_input_tokens": 1180,
+        "cache_read_input_tokens": 11401,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 1180
+            },
+            "cache_creation_input_tokens": 1180,
+            "cache_read_input_tokens": 11401,
+            "input_tokens": 2,
+            "output_tokens": 595,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 595,
+        "output_tokens_details": {
+          "thinking_tokens": 87
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "tool",
+      "name": "handoff_to_human",
+      "input": {
+        "trigger": "no_room_by_0030",
+        "confirmation_code": "P5DX3K",
+        "summary": "MA218 DEN-SEA canceled (weather first in chain: heavy snow/deicing hold, then crew duty limit). Traveler Emi Nakamura, party of 1, Gold, needs a covered room tonight. Held Harborview block full; search_hotels shows no rooms within 15 miles. Past 00:30, so handing off room only. Agent continues owning flight, vouchers and follow-up.",
+        "entitlements_disclosed": "Headline only: outside Meridian's control, but as Gold rebooking, hotel room, meals and transport are covered. About to disclose $175/night self-booking reimbursement.",
+        "triage": {
+          "stay": "needs a covered room",
+          "bag_tonight": "n/a - carry-on only, no checked bags",
+          "special_needs": "no"
+        },
+        "status": {
+          "flight": "Not yet rebooked; options MA220 06:30, NL552 08:40, MA226 11:05",
+          "room": "None - block full, no overflow within 15 miles",
+          "shuttle": "Not scheduled",
+          "bag": "No checked bags"
+        }
+      },
+      "output": "{\"handed_off\": true, \"case_id\": \"CASE-GJN87W\", \"update_to_existing_case\": false, \"scope\": \"scoped\", \"human_handles\": \"only: no room by 0030\", \"agent_continues\": \"Yes: you still own the room, flight, vouchers and follow-up.\", \"taken_by\": \"a Meridian Care specialist\", \"expected_response\": \"within 5 minutes\", \"channel\": \"this same text thread\"}",
+      "is_error": false
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 739
+        },
+        "cache_creation_input_tokens": 739,
+        "cache_read_input_tokens": 12581,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 739
+            },
+            "cache_creation_input_tokens": 739,
+            "cache_read_input_tokens": 12581,
+            "input_tokens": 2,
+            "output_tokens": 351,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 351,
+        "output_tokens_details": {
+          "thinking_tokens": 181
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 426
+        },
+        "cache_creation_input_tokens": 426,
+        "cache_read_input_tokens": 13320,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 426
+            },
+            "cache_creation_input_tokens": 426,
+            "cache_read_input_tokens": 13320,
+            "input_tokens": 2,
+            "output_tokens": 83,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 83,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "tool",
+      "name": "rebook",
+      "input": {
+        "confirmation_code": "P5DX3K",
+        "flight_number": "NL552"
+      },
+      "output": "{\"rebooked\": true, \"flight_number\": \"NL552\", \"carrier\": \"Northline\", \"partner\": true, \"departure\": \"2026-12-10T08:40\", \"seats\": 1, \"fare_difference\": 0, \"bags_retagged\": []}",
+      "is_error": false
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 167
+        },
+        "cache_creation_input_tokens": 167,
+        "cache_read_input_tokens": 13746,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 167
+            },
+            "cache_creation_input_tokens": 167,
+            "cache_read_input_tokens": 13746,
+            "input_tokens": 2,
+            "output_tokens": 391,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 391,
+        "output_tokens_details": {
+          "thinking_tokens": 171
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "tool",
+      "name": "issue_voucher",
+      "input": {
+        "confirmation_code": "P5DX3K",
+        "voucher_type": "meals",
+        "special_needs": false
+      },
+      "output": "{\"issued\": true, \"per_person\": {\"dinner\": 30, \"breakfast\": 15}, \"people\": 1, \"total\": 45, \"codes\": [\"MEAL-JDWLBHZU\"], \"type\": \"meals\"}",
+      "is_error": false
+    },
+    {
+      "event": "tool",
+      "name": "issue_voucher",
+      "input": {
+        "confirmation_code": "P5DX3K",
+        "voucher_type": "goodwill",
+        "special_needs": false
+      },
+      "output": "{\"issued\": true, \"award\": \"5,000 miles\", \"code\": \"GW-AN3BFGMD\", \"type\": \"goodwill\"}",
+      "is_error": false
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "tool_use",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 569
+        },
+        "cache_creation_input_tokens": 569,
+        "cache_read_input_tokens": 13913,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 569
+            },
+            "cache_creation_input_tokens": 569,
+            "cache_read_input_tokens": 13913,
+            "input_tokens": 2,
+            "output_tokens": 563,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 563,
+        "output_tokens_details": {
+          "thinking_tokens": 10
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "tool",
+      "name": "handoff_to_human",
+      "input": {
+        "trigger": "no_room_by_0030",
+        "confirmation_code": "P5DX3K",
+        "summary": "Update to CASE-GJN87W: traveler rebooked on Northline NL552 DEN-SEA departing 08:40. Still needs a covered room tonight (only open issue for specialist). Agent has issued meals and goodwill; follow-up will be scheduled once a room is confirmed.",
+        "entitlements_disclosed": "Headline (Gold, uncontrollable: rebooking, room, meals, transport covered); $175/night self-booking reimbursement with receipts within 30 days; MA220 rideshare up to $40 / NL552 06:00 shuttle; meals $30 dinner + $15 breakfast (MEAL-JDWLBHZU); goodwill 5,000 miles (GW-AN3BFGMD).",
+        "triage": {
+          "stay": "needs a covered room",
+          "bag_tonight": "n/a - carry-on only",
+          "special_needs": "no"
+        },
+        "status": {
+          "flight": "Rebooked NL552 08:40, 1 seat",
+          "room": "None yet - block full, no overflow within 15 miles",
+          "shuttle": "Not scheduled; NL552 ground option was 06:00 Harborview shuttle pickup",
+          "bag": "No checked bags"
+        }
+      },
+      "output": "{\"handed_off\": true, \"case_id\": \"CASE-GJN87W\", \"update_to_existing_case\": true, \"scope\": \"scoped\", \"human_handles\": \"only: no room by 0030\", \"agent_continues\": \"Yes: you still own the room, flight, vouchers and follow-up.\", \"taken_by\": \"a Meridian Care specialist\", \"expected_response\": \"within 5 minutes\", \"channel\": \"this same text thread\"}",
+      "is_error": false
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 707
+        },
+        "cache_creation_input_tokens": 707,
+        "cache_read_input_tokens": 14482,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 707
+            },
+            "cache_creation_input_tokens": 707,
+            "cache_read_input_tokens": 14482,
+            "input_tokens": 2,
+            "output_tokens": 179,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 179,
+        "output_tokens_details": {
+          "thinking_tokens": 44
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "event": "model_call",
+      "model": "claude-opus-5-5",
+      "stop_reason": "end_turn",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 224
+        },
+        "cache_creation_input_tokens": 224,
+        "cache_read_input_tokens": 15189,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 224
+            },
+            "cache_creation_input_tokens": 224,
+            "cache_read_input_tokens": 15189,
+            "input_tokens": 2,
+            "output_tokens": 97,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 97,
+        "output_tokens_details": {
+          "thinking_tokens": 46
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    }
+  ],
+  "usage": [
+    {
+      "role": "traveler",
+      "model": "claude-sonnet-5-5",
+      "requested": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 427,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 427,
+            "output_tokens": 58,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 58,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 9657
+        },
+        "cache_creation_input_tokens": 9657,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 9657
+            },
+            "cache_creation_input_tokens": 9657,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 2,
+            "output_tokens": 132,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 132,
+        "output_tokens_details": {
+          "thinking_tokens": 45
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 240
+        },
+        "cache_creation_input_tokens": 240,
+        "cache_read_input_tokens": 9657,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 240
+            },
+            "cache_creation_input_tokens": 240,
+            "cache_read_input_tokens": 9657,
+            "input_tokens": 2,
+            "output_tokens": 111,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 111,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 1015
+        },
+        "cache_creation_input_tokens": 1015,
+        "cache_read_input_tokens": 9897,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 1015
+            },
+            "cache_creation_input_tokens": 1015,
+            "cache_read_input_tokens": 9897,
+            "input_tokens": 2,
+            "output_tokens": 372,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 372,
+        "output_tokens_details": {
+          "thinking_tokens": 251
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "traveler",
+      "model": "claude-sonnet-5-5",
+      "requested": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 606,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 606,
+            "output_tokens": 22,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 22,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 489
+        },
+        "cache_creation_input_tokens": 489,
+        "cache_read_input_tokens": 10912,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 489
+            },
+            "cache_creation_input_tokens": 489,
+            "cache_read_input_tokens": 10912,
+            "input_tokens": 2,
+            "output_tokens": 260,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 260,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 1180
+        },
+        "cache_creation_input_tokens": 1180,
+        "cache_read_input_tokens": 11401,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 1180
+            },
+            "cache_creation_input_tokens": 1180,
+            "cache_read_input_tokens": 11401,
+            "input_tokens": 2,
+            "output_tokens": 595,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 595,
+        "output_tokens_details": {
+          "thinking_tokens": 87
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 739
+        },
+        "cache_creation_input_tokens": 739,
+        "cache_read_input_tokens": 12581,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 739
+            },
+            "cache_creation_input_tokens": 739,
+            "cache_read_input_tokens": 12581,
+            "input_tokens": 2,
+            "output_tokens": 351,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 351,
+        "output_tokens_details": {
+          "thinking_tokens": 181
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "traveler",
+      "model": "claude-sonnet-5-5",
+      "requested": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 798,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 798,
+            "output_tokens": 229,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 229,
+        "output_tokens_details": {
+          "thinking_tokens": 173
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 426
+        },
+        "cache_creation_input_tokens": 426,
+        "cache_read_input_tokens": 13320,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 426
+            },
+            "cache_creation_input_tokens": 426,
+            "cache_read_input_tokens": 13320,
+            "input_tokens": 2,
+            "output_tokens": 83,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 83,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 167
+        },
+        "cache_creation_input_tokens": 167,
+        "cache_read_input_tokens": 13746,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 167
+            },
+            "cache_creation_input_tokens": 167,
+            "cache_read_input_tokens": 13746,
+            "input_tokens": 2,
+            "output_tokens": 391,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 391,
+        "output_tokens_details": {
+          "thinking_tokens": 171
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 569
+        },
+        "cache_creation_input_tokens": 569,
+        "cache_read_input_tokens": 13913,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 569
+            },
+            "cache_creation_input_tokens": 569,
+            "cache_read_input_tokens": 13913,
+            "input_tokens": 2,
+            "output_tokens": 563,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 563,
+        "output_tokens_details": {
+          "thinking_tokens": 10
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 707
+        },
+        "cache_creation_input_tokens": 707,
+        "cache_read_input_tokens": 14482,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 707
+            },
+            "cache_creation_input_tokens": 707,
+            "cache_read_input_tokens": 14482,
+            "input_tokens": 2,
+            "output_tokens": 179,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 179,
+        "output_tokens_details": {
+          "thinking_tokens": 44
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "traveler",
+      "model": "claude-sonnet-5-5",
+      "requested": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 1164,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 1164,
+            "output_tokens": 57,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 57,
+        "output_tokens_details": {
+          "thinking_tokens": 27
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "agent",
+      "model": "claude-opus-5-5",
+      "requested": "claude-opus-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 224
+        },
+        "cache_creation_input_tokens": 224,
+        "cache_read_input_tokens": 15189,
+        "inference_geo": "global",
+        "input_tokens": 2,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 224
+            },
+            "cache_creation_input_tokens": 224,
+            "cache_read_input_tokens": 15189,
+            "input_tokens": 2,
+            "output_tokens": 97,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 97,
+        "output_tokens_details": {
+          "thinking_tokens": 46
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    },
+    {
+      "role": "judge",
+      "model": "claude-sonnet-5-5",
+      "requested": "claude-sonnet-5-5",
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 15134,
+        "iterations": [
+          {
+            "cache_creation": {
+              "ephemeral_1h_input_tokens": 0,
+              "ephemeral_5m_input_tokens": 0
+            },
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "input_tokens": 15134,
+            "output_tokens": 900,
+            "type": "message"
+          }
+        ],
+        "output_tokens": 900,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard"
+      }
+    }
+  ]
+}
